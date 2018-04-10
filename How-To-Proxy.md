@@ -79,7 +79,7 @@ public class MyPlugin extends JavaPlugin implements Listener {
     
     public void onEnable() {
         proxyProvider = NMSProxyProvider.get(this);
-        this.getServer.getPluginManager().registerEvents(this, this);
+        this.getServer().getPluginManager().registerEvents(this, this);
     }
     
     @EventHandler
