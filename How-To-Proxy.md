@@ -69,3 +69,25 @@ If you need to get a static instance of a class (you wont be able to use any met
 `@NMSStatic`) you can call `NMSProxyProvider#getStaticNMSObject(Class<? extends NMSProxy> proxyClass)` or 
 `NMSProxy#getStaticProxyObject()` on a proxy instance of the same type. Static proxy instances will return null for 
 `NMSProxy#getProxyHandle()` calls.
+
+
+### Example Usage
+```java
+public class MyPlugin extends JavaPlugin implements Listener {
+    
+    private NMSProxyProvider proxyProvider;
+    
+    public void onEnable() {
+        proxyProvider = NMSProxyProvider.get(this);
+        this.getServer.getPluginManager().registerEvents(this, this);
+    }
+    
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        NMSCraftPlayer craftPlayer = proxyProvider.getNMSObject(NMSCraftPlayer.class, event.getPlayer());
+        GameProfile gameProfile = craftPlayer.getProfile();
+        
+        // Use game profile/craft player proxy as needed.
+    }
+}
+```
