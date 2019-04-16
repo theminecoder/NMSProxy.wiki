@@ -22,7 +22,7 @@ will run as you expect.
 #### CraftBukkit/Spigot
 ```java
 @NMSClass(type = NMSClass.Type.CRAFTBUKKIT, className = "entity.CraftPlayer")
-public class NMSCraftPlayer implements NMSProxy {
+public interface NMSCraftPlayer implements NMSProxy {
     
     default GameProfile getProfile() {
         return getHandle().getProfile();
@@ -37,7 +37,7 @@ public class NMSCraftPlayer implements NMSProxy {
 #### NMS
 ```java
 @NMSClass(type = NMSClass.Type.NMS, className = "EntityPlayer")
-public class NMSEntityPlayer implements NMSProxy {
+public interface NMSEntityPlayer implements NMSProxy {
     
     @NMSField(type = NMSField.Type.GETTER)
     NMSPlayerConnection playerConnection();
